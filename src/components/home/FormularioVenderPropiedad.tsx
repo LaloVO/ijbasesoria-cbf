@@ -47,6 +47,7 @@ import {
   fetchAmenidades,
   geocodeAddress,
 } from "@/lib/sellerInquiry";
+import { trackContactConversion } from "@/lib/tracking";
 
 // ─── Constants ─────────────────────────────────────────────────────────────
 
@@ -413,6 +414,7 @@ export default function FormularioVenderPropiedad({ currentStep: externalStep, o
         amenidades: selectedAmenidades,
       });
 
+      trackContactConversion();
       localStorage.removeItem(STORAGE_KEY);
       setSubmitted(true);
       setTimeout(() => {
