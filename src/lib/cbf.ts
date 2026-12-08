@@ -1,3 +1,4 @@
+import type { ConsentimientoDeLaSolicitud } from "@/lib/consentimientoSolicitud";
 const getBaseUrl = () => {
   const envUrl = import.meta.env.VITE_CBF_API_URL as string;
   if (envUrl && envUrl.trim() !== "" && envUrl.trim() !== "undefined") {
@@ -269,6 +270,8 @@ export interface LeadSubmission {
   documentos?: Record<string, string>;
   cita_virtual_solicitada?: boolean;
   cita_virtual_fecha_hora?: string;
+  /** HPY-195 (IMPL-CBF-2): el aviso aceptado, el consentimiento expreso y los canales autorizados, en el mismo POST (`consentimientoDeLaSolicitud`). */
+  consentimiento: ConsentimientoDeLaSolicitud;
 }
 
 export async function submitLead(lead: LeadSubmission): Promise<{ success: boolean; data: unknown }> {
