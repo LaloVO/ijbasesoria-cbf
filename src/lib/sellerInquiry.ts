@@ -1,4 +1,5 @@
 import { fetchCatalog, postSellerInquiry, uploadFile } from "@/lib/cbf";
+import type { ConsentimientoDeCaptacion } from "@/lib/consentimientoCaptacion";
 
 export interface SellerInquiryPayload {
   nombre_completo: string;
@@ -33,6 +34,8 @@ export interface SellerInquiryPayload {
   /** Documentos subidos con `uploadFile(…, "seller_document")`, por su ruta. */
   documentos: { path: string; nombre_documento: string; required: boolean }[];
   amenidades: number[];
+  /** HPY-195: el aviso aceptado y los canales autorizados, en el mismo POST (`consentimientoDeLaCaptacion`). */
+  consentimiento: ConsentimientoDeCaptacion;
 }
 
 /**
