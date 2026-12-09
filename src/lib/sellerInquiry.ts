@@ -75,6 +75,11 @@ export async function fetchAmenidades(): Promise<
   return fetchCatalog<{ id_amenidad: number; nombre_amenidad: string }>("amenidades").catch(() => []);
 }
 
+/** Operaciones con su nombre del catálogo (`accionespropiedades`): el sitio no mantiene etiquetas propias (el id 7 es «Inversión», no «Permuta»). */
+export function fetchOperaciones(): Promise<{ id_accion_propiedad: number; nombre_accion_propiedad: string }[]> {
+  return fetchCatalog<{ id_accion_propiedad: number; nombre_accion_propiedad: string }>("operaciones").catch(() => []);
+}
+
 export async function geocodeAddress(
   direccion: string,
   ciudad: string,

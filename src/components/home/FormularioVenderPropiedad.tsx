@@ -43,6 +43,7 @@ import {
   uploadSellerFile,
   submitSellerInquiry,
   fetchEstados,
+  fetchOperaciones,
   fetchCiudadesByEstado,
   fetchAmenidades,
   geocodeAddress,
@@ -67,15 +68,6 @@ const TIPOS_PROPIEDAD = [
   { id: 9, label: "Nave Industrial" },
 ];
 
-const TIPOS_ACCION = [
-  { id: 1, label: "Venta" },
-  { id: 2, label: "Renta" },
-  { id: 3, label: "Traspaso" },
-  { id: 4, label: "Pre-Venta" },
-  { id: 5, label: "Aportación" },
-  { id: 6, label: "Remate" },
-  { id: 7, label: "Permuta" },
-];
 
 const TIPOS_RESIDENCIALES = new Set([1, 2, 7]); // Casa, Departamento, Loft
 const TIPOS_COMERCIALES = new Set([4, 5]); // Oficina, Local Comercial
@@ -183,6 +175,10 @@ export default function FormularioVenderPropiedad({ currentStep: externalStep, o
   const [images, setImages] = useState<PropertyImage[]>([]);
   const imageInputRef = useRef<HTMLInputElement>(null);
 
+  // La operación con el id y el nombre del catálogo de CBF (`accionespropiedades`): el id 7 es «Inversión», no «Permuta».
+
+  const [tiposAccion, setTiposAccion] = useState<{ id_accion_propiedad: number; nombre_accion_propiedad: string }[]>([]);
+
   const [estados, setEstados] = useState<{ id_estado: number; nombre_estado: string }[]>([]);
   const [ciudades, setCiudades] = useState<{ id_ciudad: number; nombre_ciudad: string }[]>([]);
   const [loadingCiudades, setLoadingCiudades] = useState(false);
@@ -248,6 +244,7 @@ export default function FormularioVenderPropiedad({ currentStep: externalStep, o
   }, [JSON.stringify(watchedValues)]);
 
   useEffect(() => {
+    fetchOperaciones().then(setTiposAccion);
     fetchEstados().then(setEstados);
   }, []);
 
@@ -557,9 +554,9 @@ export default function FormularioVenderPropiedad({ currentStep: externalStep, o
                       <SelectValue placeholder="Selecciona el tipo de operación" />
                     </SelectTrigger>
                     <SelectContent>
-                      {TIPOS_ACCION.map((a) => (
-                        <SelectItem key={a.id} value={String(a.id)}>
-                          {a.label}
+                      {tiposAccion.map((a) => (
+                        <SelectItem key={a.id_accion_propiedad} value={String(a.id_accion_propiedad)}>
+                          {a.nombre_accion_propiedad}
                         </SelectItem>
                       ))}
                     </SelectContent>
