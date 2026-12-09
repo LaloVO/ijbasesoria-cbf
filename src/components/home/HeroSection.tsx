@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useSiteUser } from '@/hooks/useSiteUser';
 
 interface MapboxFeature {
+  id: string;
   center: [number, number];
   place_name: string;
 }
