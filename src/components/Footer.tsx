@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { useSiteUser } from '@/hooks/useSiteUser';
 import { buildWhatsAppUrl } from '@/lib/cbf';
+import { AVISO_URL, TERMINOS_URL } from '@/lib/consentimientoCaptacion';
 
 const Footer = () => {
   const { site, user } = useSiteUser();
@@ -98,6 +99,15 @@ const Footer = () => {
         <div className="mt-16 pt-8 border-t border-slate-800 text-[11px] text-slate-500 uppercase tracking-widest flex flex-col sm:flex-row justify-between gap-4 font-sans">
           <span>
             © {new Date().getFullYear()} {site?.site_name ?? 'IJB Asesoría'} | PropTech Real Estate
+          </span>
+          {/* HPY-195 (REV-195-CONSUMIDORES F2): el aviso y los términos viven en Homepty.com; el pie no los ligaba. */}
+          <span className="flex items-center gap-4">
+            <a href={AVISO_URL} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+              Aviso de Privacidad
+            </a>
+            <a href={TERMINOS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+              Términos y Condiciones
+            </a>
           </span>
           <span className="flex items-center gap-1">
             Desarrollado con <span className="text-primary font-bold">✦</span> CBF Connect
