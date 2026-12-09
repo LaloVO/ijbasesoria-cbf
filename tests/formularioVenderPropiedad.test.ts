@@ -37,6 +37,19 @@ describe("formulario de venta con aviso y consentimiento (HPY-195)", () => {
     }
   });
 
+  it("no sube un documento sin el aviso aceptado, y el aviso se ve antes de los documentos (REV-195-CONSUMIDORES F1)", () => {
+    const inicio = FORMULARIO.indexOf("const handleDocUpload = async");
+    const fin = FORMULARIO.indexOf("\n  };\n", inicio);
+    assert.ok(inicio > 0 && fin > inicio, "el formulario tiene su manejador de documentos");
+    const documento = FORMULARIO.slice(inicio, fin);
+    const exige = documento.indexOf("if (!aceptaAviso) {");
+    const subidas = ["uploadFile(", "uploadSellerFile("].map((llamada) => documento.indexOf(llamada)).filter((i) => i >= 0);
+    assert.ok(exige > 0 && subidas.length > 0 && exige < Math.min(...subidas), "sin el aviso aceptado no se sube un documento");
+    const aviso = FORMULARIO.indexOf("<ConsentimientoCaptacion");
+    const documentos = FORMULARIO.indexOf("onChange={(e) => handleDocUpload(e, doc.id)}");
+    assert.ok(aviso > 0 && documentos > aviso, "el aviso y su casilla están antes de los documentos del paso 5");
+  });
+
   it("el tipo de la captación exige el consentimiento", () => {
     assert.match(ENVIO, /\n\s+consentimiento: ConsentimientoDeCaptacion;\n/);
   });

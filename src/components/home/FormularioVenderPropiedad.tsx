@@ -325,6 +325,12 @@ export default function FormularioVenderPropiedad({ currentStep: externalStep, o
   // ─── Document upload ───────────────────────────────────────────────────
 
   const handleDocUpload = async (e: React.ChangeEvent<HTMLInputElement>, docId: string) => {
+    // HPY-195 (DISENO D7): un documento patrimonial no sale del navegador antes del aviso y el consentimiento expreso.
+    if (!aceptaAviso) {
+      toast.error("Para adjuntar documentos, primero acepta el aviso de privacidad.");
+      e.target.value = "";
+      return;
+    }
     const file = e.target.files?.[0];
     if (!file || !user?.id) return;
     setUploadingDocs((prev) => ({ ...prev, [docId]: true }));
@@ -882,6 +888,17 @@ export default function FormularioVenderPropiedad({ currentStep: externalStep, o
               </div>
 
               <div className="space-y-6 max-w-2xl mx-auto">
+                <ConsentimientoCaptacion
+                  nombre={nombreDelSitio(site, user)}
+                  aceptaAviso={aceptaAviso}
+                  onAceptaAviso={setAceptaAviso}
+                  correo={autorizaCorreo}
+                  onCorreo={setAutorizaCorreo}
+                  whatsapp={autorizaWhatsapp}
+                  onWhatsapp={setAutorizaWhatsapp}
+                  disabled={isSubmitting}
+                />
+
                 {/* Herencia toggle */}
                 <div className="bg-white rounded-2xl p-5 border border-[#6E6259]/15 shadow-card flex items-center justify-between gap-4">
                   <div>
@@ -1008,17 +1025,6 @@ export default function FormularioVenderPropiedad({ currentStep: externalStep, o
                   );
                 })()}
               </div>
-
-              <ConsentimientoCaptacion
-                nombre={nombreDelSitio(site, user)}
-                aceptaAviso={aceptaAviso}
-                onAceptaAviso={setAceptaAviso}
-                correo={autorizaCorreo}
-                onCorreo={setAutorizaCorreo}
-                whatsapp={autorizaWhatsapp}
-                onWhatsapp={setAutorizaWhatsapp}
-                disabled={isSubmitting}
-              />
             </div>
           )}
         </div>
